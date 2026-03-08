@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Luv ❤️</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* ---------------- Body ---------------- */
+
+body{
+  margin:0;
+  font-family:Arial;
+  background:linear-gradient(135deg,#e9d5ff,#c084fc);
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  overflow-y:auto;
+}
+
+/* ---------------- Stars ---------------- */
+
+.star{
+  position:absolute;
+  width:3px;
+  height:3px;
+  background:white;
+  border-radius:50%;
+  opacity:0.8;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:0.2;}
+  to{opacity:1;}
+}
+
+/* ---------------- Map Hearts ---------------- */
+
+#mapHearts{
+  position:absolute;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+#seattleHeart,#californiaHeart{
+  position:absolute;
+  font-size:40px;
+  transition:3s ease;
+}
+
+#seattleHeart{
+  top:25%;
+  left:20%;
+}
+
+#californiaHeart{
+  top:60%;
+  left:45%;
+}
+
+/* ---------------- Lock Screen ---------------- */
+
+#lockscreen{
+  text-align:center;
+  background:rgba(0,0,0,0.55);
+  padding:40px;
+  border-radius:20px;
+}
+
+.time{
+  font-size:60px;
+  margin-bottom:10px;
+}
+
+.date{
+  font-size:18px;
+  opacity:0.9;
+  margin-bottom:10px;
+}
+
+.notification{
+  background:rgba(255,255,255,0.2);
+  padding:10px 20px;
+  border-radius:15px;
+  margin:10px auto 30px;
+  width:240px;
+  font-size:16px;
+}
+
+/* Swipe */
+
+.swipe{
+  position:relative;
+  width:250px;
+  height:50px;
+  border:2px solid white;
+  border-radius:30px;
+  margin:auto;
+}
+
+.slider{
+  position:absolute;
+  width:50px;
+  height:50px;
+  background:white;
+  border-radius:50%;
+  cursor:pointer;
+  left:0;
+}
+
+/* ---------------- Letter Page ---------------- */
+
+#letterPage{
+  display:none;
+  background:#f3e6d3;
+  width:100%;
+  min-height:100vh;
+  justify-content:center;
+  align-items:center;
+}
+
+/* ---------------- Notebook ---------------- */
+
+.notebook{
+  width:520px;
+  max-width:90%;
+  background:#fffdf7;
+  padding:50px 60px;
+  border-radius:8px;
+
+  box-shadow:
+  0 15px 40px rgba(0,0,0,0.35),
+  inset 0 0 40px rgba(0,0,0,0.05);
+
+  font-family:"Georgia", serif;
+  color:#333;
+  line-height:1.8;
+  position:relative;
+
+  max-height:70vh;
+  overflow-y:auto;
+  padding-right:10px;
+  -webkit-overflow-scrolling:touch;
+}
+
+.notebook::before{
+  content:"";
+  position:absolute;
+  inset:0;
+
+  background-image:
+  repeating-linear-gradient(
+    transparent,
+    transparent 24px,
+    rgba(0,0,0,0.03) 25px
+  );
+}
+
+.notebook h2{
+  text-align:center;
+  font-family:"Times New Roman";
+  font-size:28px;
+  margin-bottom:10px;
+}
+
+/* Counter */
+
+#counter{
+  text-align:center;
+  font-size:14px;
+  color:#777;
+  margin-bottom:20px;
+}
+
+/* Drawing */
+
+#myDrawing{
+  width:600px;
+  max-width:95%;
+  display:block;
+  margin:40px auto;
+  opacity:0;
+  transition:2s;
+  border-radius:10px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* Buttons */
+
+button{
+  margin-top:15px;
+  padding:10px 20px;
+  background:#ff6b81;
+  border:none;
+  color:white;
+  cursor:pointer;
+  font-size:16px;
+  border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MAP HEARTS -->
+<div id="mapHearts">
+<div id="seattleHeart">❤️</div>
+<div id="californiaHeart">❤️</div>
+</div>
+
+<!-- LOCK SCREEN -->
+<div id="lockscreen">
+
+<div class="time" id="time"></div>
+
+<div class="date">
+Seattle ➜ California ❤️
+</div>
+
+<div class="notification">
+💌 1 New Message from My Luv
+</div>
+
+<div class="swipe">
+<div class="slider" id="slider"></div>
+</div>
+
+<p>Swipe to unlock</p>
+
+</div>
+
+<!-- LETTER PAGE -->
+
+<div id="letterPage">
+
+<div class="notebook">
+
+<h2>To my Luv 💌</h2>
+
+<p id="counter"></p>
+
+<p id="letter"></p>
+
+<!-- YOUR DRAWING -->
+<img id="myDrawing" src="mydrawing.png">
+
+<button id="hugBtn" style="display:none;">
+Send My Luv a Hug ❤️
+</button>
+
+<button id="kissBtn" style="display:none;">
+Send My Luv a Kiss 😘
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* ---------------- Stars ---------------- */
+
+for(let i=0;i<80;i++){
+let star=document.createElement("div");
+star.className="star";
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+document.body.appendChild(star);
+}
+
+/* ---------------- Clock ---------------- */
+
+function updateTime(){
+let now=new Date();
+let time=now.toLocaleTimeString([],{
+hour:'2-digit',
+minute:'2-digit'
+});
+document.getElementById("time").innerHTML=time;
+}
+
+setInterval(updateTime,1000);
+updateTime();
+
+/* ---------------- Love Counter ---------------- */
+
+function updateCounter(){
+let start=new Date("2025-08-07");
+let now=new Date();
+let diff=now-start;
+let days=Math.floor(diff/(1000*60*60*24));
+
+document.getElementById("counter").innerHTML=
+"❤️ Loving you for "+days+" days and counting...";
+}
+
+updateCounter();
+
+/* ---------------- Swipe Unlock ---------------- */
+
+let slider=document.getElementById("slider");
+let lock=false;
+
+function moveSlider(clientX){
+
+let rect=slider.parentElement.getBoundingClientRect();
+let x=clientX-rect.left;
+
+if(x>0 && x<200){
+slider.style.left=x+"px";
+}
+
+if(x>190 && !lock){
+unlock();
+lock=true;
+}
+
+}
+
+/* Desktop */
+
+slider.onmousedown=function(){
+
+document.onmousemove=function(e){
+moveSlider(e.clientX);
+}
+
+document.onmouseup=function(){
+document.onmousemove=null;
+}
+
+}
+
+/* Mobile */
+
+slider.ontouchstart=function(){
+
+document.ontouchmove=function(e){
+moveSlider(e.touches[0].clientX);
+}
+
+document.ontouchend=function(){
+document.ontouchmove=null;
+}
+
+}
+
+/* ---------------- Unlock ---------------- */
+
+function unlock(){
+
+document.getElementById("lockscreen").style.display="none";
+document.getElementById("letterPage").style.display="flex";
+
+startLetter();
+
+}
+
+/* ---------------- Seattle ➜ California ---------------- */
+
+function bringHeartsTogether(){
+
+document.getElementById("seattleHeart").style.left="35%";
+document.getElementById("seattleHeart").style.top="45%";
+
+document.getElementById("californiaHeart").style.left="35%";
+document.getElementById("californiaHeart").style.top="45%";
+
+}
+
+/* ---------------- Letter Typing ---------------- */
+
+const message = `Happy 7th Monthsary, my Luv ❤️
+
+Even though there are miles between Seattle and California, my heart always finds its way to you.
+
+I feel so lucky that every single day I get to love someone as special, gentle, and lovable as you.
+
+Every day I discover new little things about you that make me fall even deeper.
+
+If life asked me to choose again and again, my answer would always be the same, I would choose you.
+
+Every time.
+
+Without hesitation.
+
+Even if loving you meant crossing every ocean, every distance, every lifetime, I would still do it all over again just to find you.
+
+Seven months down.
+
+Forever to go.
+
+And in every universe that could ever exist, my heart would still find yours.
+
+I also want you to know something I hope you never forget, I will never get tired of telling you how much I love you.
+
+I will never get tired of reminding you how special you are to me.
+
+No matter how many times I say “I love you,” it will never be enough to explain how much you truly mean to my heart.
+
+Loving you is not something that fades with time. If anything, it only grows stronger every single day.
+
+You are one of the most beautiful parts of my life, and I’m so grateful that somehow, out of everyone in this world, our paths found each other.
+
+And if life were like collecting cards, you would be my rarest Pokémon card, the one I would treasure the most and never trade for anything in the world.
+
+Thank you for being you.
+
+Thank you for loving me.
+
+Thank you for choosing us.
+
+And if life ever gives us difficult days, distance, or challenges, just remember this — my heart will always choose you.
+
+Again.
+
+And again.
+
+And again.
+
+Always you.
+
+Always us. ❤️
+
+You don't even need to say anything because a simple hello you already got me.
+
+You complete me. I love you.
+
+P.S. If I could hug you through this screen right now, I would never let go. ❤️`;
+
+let i=0;
+
+function startLetter(){
+
+let speed=15;
+
+function typing(){
+
+if(i<message.length){
+
+document.getElementById("letter").innerHTML+=message.charAt(i);
+i++;
+
+setTimeout(typing,speed);
+
+}else{
+
+document.getElementById("hugBtn").style.display="inline-block";
+document.getElementById("kissBtn").style.display="inline-block";
+
+/* SHOW DRAWING */
+document.getElementById("myDrawing").style.opacity="1";
+
+}
+
+}
+
+typing();
+
+}
+
+/* ---------------- Buttons ---------------- */
+
+document.getElementById("hugBtn").onclick=function(){
+bringHeartsTogether();
+}
+
+document.getElementById("kissBtn").onclick=function(){
+alert("😘 Sending you a kiss!");
+}
+
+</script>
+
+</body>
+</html>
